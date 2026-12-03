@@ -2,7 +2,7 @@
 /**
  * Retos del Docente.
  *
- * @var list<array> $retos  @var int $porValidar
+ * @var list<array> $retos
  * @var array $errores  @var array $viejo  @var ?array $alerta  @var array $flash  @var ?string $modal
  */
 $tipos = ['escuela' => ['En la escuela', 'fa-school'], 'hogar' => ['En casa', 'fa-house']];
@@ -13,7 +13,6 @@ $tipos = ['escuela' => ['En la escuela', 'fa-school'], 'hogar' => ['En casa', 'f
     'acciones'  => '<button type="button" class="btn btn-ev-primary" data-bs-toggle="modal" data-bs-target="#modal-reto"><i class="fa-solid fa-plus" aria-hidden="true"></i> Nuevo reto</button>',
 ]) ?>
 
-<?= parcial('retos_secciones', ['activa' => 'retos', 'porValidar' => $porValidar]) ?>
 
 <?= parcial('alerta_formulario', ['alerta' => !empty($modal) ? null : $alerta, 'flash' => $flash]) ?>
 

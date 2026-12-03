@@ -6,7 +6,7 @@
  *
  * @var array{estado: string, grupo: string, reto: string} $filtros  @var array<string, string> $estados
  * @var list<array> $envios los de esta página  @var list<array> $pendientes todos los por validar del filtro
- * @var array $paginacion  @var list<array> $misRetos  @var list<array> $misGrupos  @var int $porValidar
+ * @var array $paginacion  @var list<array> $misRetos  @var list<array> $misGrupos
  * @var array $errores  @var array $viejo  @var ?array $alerta  @var array $flash  @var ?string $modal
  */
 $porValidarVista = $filtros['estado'] === 'por_validar';
@@ -22,13 +22,12 @@ $ocultos = static function () use ($filtros, $paginacion): string {
 $tipos = ['escuela' => ['Escuela', 'fa-school'], 'hogar' => ['Casa', 'fa-house']];
 $plural = static fn (int $n, string $uno, string $varios): string => $n . ' ' . ($n === 1 ? $uno : $varios);
 ?>
-<div class="ev-envios-columna"><!-- título, pestañas y lista en una columna centrada -->
+<div class="ev-envios-columna"><!-- título y lista en una columna centrada -->
 <?= parcial('encabezado_pagina', [
-    'titulo'    => 'Retos',
+    'titulo'    => 'Validar envíos',
     'subtitulo' => 'Revisa lo que enviaron tus alumnos. Al validar se dan los puntos; si rechazas, di qué corregir y podrán enviarlo otra vez.',
 ]) ?>
 
-<?= parcial('retos_secciones', ['activa' => 'validar', 'porValidar' => $porValidar]) ?>
 
 <?= parcial('alerta_formulario', ['alerta' => !empty($modal) ? null : $alerta, 'flash' => $flash]) ?>
 

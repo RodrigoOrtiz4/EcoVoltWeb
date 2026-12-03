@@ -15,6 +15,7 @@ $usuario = Sesion::usuario() ?? [];
 $menu = Menu::paraRol((string) ($usuario['rol'] ?? ''));
 $contadores = $contadores ?? [];
 $claveMenu = $claveMenu ?? null;
+$subMenu = $subMenu ?? null;
 $nombreCompleto = trim(($usuario['nombre'] ?? '') . ' ' . ($usuario['apellido'] ?? ''));
 $iniciales = iniciales((string) ($usuario['nombre'] ?? ''), (string) ($usuario['apellido'] ?? ''));
 $avisos = $avisos ?? ['noLeidas' => 0, 'elementos' => []];
@@ -41,7 +42,9 @@ $contador = static fn (int $n): string => $n > 0 ? '<span class="ev-contador" ar
       <ul class="ev-topnav-lista">
         <?php foreach ($menu as $seccion):
             $items = $seccion['items'];
-            if (count($items) === 1):
+            // Un ítem con submenú (Retos del Docente) se muestra como desplegable con sus opciones
+            $conSubmenu = count($items) === 1 && !empty($items[0]['submenu']);
+            if (count($items) === 1 && !$conSubmenu):
                 $item = $items[0];
                 $activo = $claveMenu === $item['clave']; ?>
           <li>
@@ -53,16 +56,23 @@ $contador = static fn (int $n): string => $n > 0 ? '<span class="ev-contador" ar
                 $claves = array_column($items, 'clave');
                 $activo = in_array($claveMenu, $claves, true);
                 $pendientes = array_sum(array_map(static fn (string $c): int => (int) ($contadores[$c] ?? 0), $claves));
-                $idMenu = 'ev-sub-' . preg_replace('/[^a-z]/', '', strtolower(iconv('UTF-8', 'ASCII//TRANSLIT', (string) $seccion['titulo']))); ?>
+                $etiqueta = $conSubmenu ? $items[0]['texto'] : (string) $seccion['titulo'];
+                $esActual = static fn (array $item): bool => $claveMenu === $item['clave'];
+                if ($conSubmenu) {
+                    $opcionActual = $subMenu ?? $items[0]['submenu'][0]['clave'];
+                    $items = $items[0]['submenu'];
+                    $esActual = static fn (array $item): bool => $activo && $item['clave'] === $opcionActual;
+                }
+                $idMenu = 'ev-sub-' . preg_replace('/[^a-z]/', '', strtolower(iconv('UTF-8', 'ASCII//TRANSLIT', $etiqueta))); ?>
           <li class="dropdown">
             <button class="ev-topnav-enlace<?= $activo ? ' activo' : '' ?>" type="button" id="<?= e($idMenu) ?>"
                     data-bs-toggle="dropdown" data-bs-offset="0,10" aria-expanded="false">
-              <?= e($seccion['titulo']) ?><?= $contador($pendientes) ?>
+              <?= e($etiqueta) ?><?= $contador($pendientes) ?>
               <i class="fa-solid fa-chevron-down ev-topnav-flecha" aria-hidden="true"></i>
             </button>
             <div class="dropdown-menu ev-topnav-menu" aria-labelledby="<?= e($idMenu) ?>">
               <?php foreach ($items as $item):
-                  $actual = $claveMenu === $item['clave']; ?>
+                  $actual = $esActual($item); ?>
                 <a class="ev-topnav-opcion<?= $actual ? ' activo' : '' ?>" href="<?= e(url($item['ruta'])) ?>"<?= $actual ? ' aria-current="page"' : '' ?>>
                   <span class="ev-topnav-opcion-icono"><i class="fa-solid <?= e($item['icono']) ?>" aria-hidden="true"></i></span>
                   <span class="ev-min-0">
@@ -131,8 +141,11 @@ $contador = static fn (int $n): string => $n > 0 ? '<span class="ev-contador" ar
     <nav class="ev-nav">
       <?php foreach ($menu as $seccion): ?>
         <?php if ($seccion['titulo'] !== null): ?><div class="ev-nav-seccion"><?= e($seccion['titulo']) ?></div><?php endif; ?>
-        <?php foreach ($seccion['items'] as $item):
-            $activo = $claveMenu === $item['clave']; ?>
+        <?php foreach ($seccion['items'] as $padre):
+            // En el panel lateral, un ítem con submenú se muestra como sus opciones
+            $opciones = !empty($padre['submenu']) ? $padre['submenu'] : [$padre];
+            foreach ($opciones as $item):
+              $activo = $claveMenu === $padre['clave'] && ($item === $padre || $item['clave'] === ($subMenu ?? $opciones[0]['clave'])); ?>
           <a class="ev-nav-item<?= $activo ? ' ev-nav-item-active' : '' ?>" href="<?= e(url($item['ruta'])) ?>"<?= $activo ? ' aria-current="page"' : '' ?>>
             <i class="fa-solid <?= e($item['icono']) ?>" aria-hidden="true"></i>
             <span><?= e($item['texto']) ?></span>
@@ -140,7 +153,7 @@ $contador = static fn (int $n): string => $n > 0 ? '<span class="ev-contador" ar
               <?= $contador((int) $contadores[$item['clave']]) ?>
             <?php endif; ?>
           </a>
-        <?php endforeach; ?>
+        <?php endforeach; endforeach; ?>
       <?php endforeach; ?>
     </nav>
 

@@ -836,8 +836,6 @@ a.ev-chip { text-decoration: none; }
 /* =====================================================================
    16. Retos del Docente: tarjetas, envíos por validar y su foto
    ===================================================================== */
-.ev-pestana-contador { min-width: 1.35rem; height: 1.35rem; padding: 0 .35rem; border-radius: 999px; background: var(--ev-amber); color: #fff;
-  font-size: .71875rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
 .ev-reto-cuentas { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
 .ev-curso .ev-reto-cuentas { padding-top: .25rem; }
 a.ev-reto-cuenta { display: inline-flex; align-items: center; gap: .6rem; padding: .5rem .85rem .5rem .5rem; border: 1px solid var(--ev-border); border-radius: 12px;

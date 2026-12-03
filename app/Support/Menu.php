@@ -12,6 +12,8 @@ namespace App\Support;
  *
  * Una sección con un solo ítem se muestra como enlace directo en la barra superior.
  * El Docente tiene pocas secciones: su menú va desplegado (un botón por sección).
+ * Un ítem con 'submenu' se muestra como desplegable en la barra superior y como sus
+ * opciones en el panel lateral; la página marca la opción con \$subMenu (su 'clave').
  */
 final class Menu
 {
@@ -47,7 +49,11 @@ final class Menu
             ['titulo' => 'Aprendizaje', 'items' => [
                 ['clave' => 'grupos', 'texto' => 'Grupos', 'descripcion' => 'Tus grupos, sus códigos y sus alumnos', 'icono' => 'fa-people-group', 'ruta' => '/grupos', 'roles' => [self::D]],
                 ['clave' => 'cursos', 'texto' => 'Cursos', 'descripcion' => 'Evaluación, lecciones y publicación', 'icono' => 'fa-book-open', 'ruta' => '/cursos', 'roles' => [self::D]],
-                ['clave' => 'retos', 'texto' => 'Retos', 'descripcion' => 'Crea retos y valida los que envían tus alumnos', 'icono' => 'fa-medal', 'ruta' => '/retos', 'roles' => [self::D]],
+                ['clave' => 'retos', 'texto' => 'Retos', 'descripcion' => 'Crea retos y valida los que envían tus alumnos', 'icono' => 'fa-medal', 'ruta' => '/retos', 'roles' => [self::D],
+                 'submenu' => [
+                     ['clave' => 'mis', 'texto' => 'Mis retos', 'descripcion' => 'Crea, publica y cierra tus retos', 'icono' => 'fa-medal', 'ruta' => '/retos'],
+                     ['clave' => 'validar', 'texto' => 'Validar envíos', 'descripcion' => 'Valida o rechaza lo que enviaron tus alumnos', 'icono' => 'fa-clipboard-check', 'ruta' => '/retos/validar'],
+                 ]],
                 ['clave' => 'avance', 'texto' => 'Avance y posiciones', 'descripcion' => 'Desempeño por grupo y tabla de posiciones', 'icono' => 'fa-ranking-star', 'ruta' => '/avance', 'roles' => [self::A, self::D]],
             ]],
             ['titulo' => 'Administración', 'items' => [

@@ -151,7 +151,6 @@ final class RetosController extends Controlador
             'titulo'        => 'Retos',
             'claveMenu'     => 'retos',
             'retos'         => $r->ok ? $r->datos['retos'] : [],
-            'porValidar'    => $r->ok ? (int) $r->datos['porValidar'] : 0,
             'alerta'        => $r->ok ? null : ['tipo' => 'danger', 'mensaje' => (string) $r->mensaje],
             'scriptsPagina' => ['js/retos.js'],
         ], 'base', $estado);
@@ -193,8 +192,9 @@ final class RetosController extends Controlador
         $retos = $this->api->get('/retos');
         $grupos = $this->api->get('/grupos');
         return $this->vista('retos/validar', $datos + [
-            'titulo'        => 'Validar retos',
+            'titulo'        => 'Validar envíos',
             'claveMenu'     => 'retos',
+            'subMenu'       => 'validar',
             'filtros'       => $filtros,
             'estados'       => self::ESTADOS,
             'envios'        => array_slice($todos, ($pagina - 1) * $porPagina, $porPagina),
@@ -204,7 +204,6 @@ final class RetosController extends Controlador
                 'porPagina' => $porPagina, 'ruta' => '/retos/validar', 'consulta' => $filtros,
             ],
             'misRetos'      => $retos->ok ? array_values(array_filter($retos->datos['retos'], static fn (array $x): bool => $x['estado'] === 'publicado' || $x['validados'] + $x['porValidar'] + $x['rechazados'] > 0)) : [],
-            'porValidar'    => $retos->ok ? (int) $retos->datos['porValidar'] : 0,
             'misGrupos'     => $grupos->ok ? $grupos->datos : [],
             'alerta'        => $envios->ok ? null : ['tipo' => 'danger', 'mensaje' => (string) $envios->mensaje],
             'scriptsPagina' => ['js/retos.js'],
@@ -244,6 +243,7 @@ final class RetosController extends Controlador
     {
         Sesion::flash($ok ? 'success' : 'danger', $mensaje);
         $this->olvidarAvisos();
+        $this->contadoresMenu(true);   // el número de «Validar envíos» en el menú
         $pagina = $this->pagina($request);
         $consulta = http_build_query(array_filter($this->filtros($request), static fn (string $v): bool => $v !== '') + ($pagina > 1 ? ['pagina' => $pagina] : []));
         return $this->redirigir('/retos/validar' . ($consulta !== '' ? '?' . $consulta : ''));

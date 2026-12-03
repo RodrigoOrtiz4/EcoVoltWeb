@@ -43,8 +43,8 @@ abstract class Controlador
     }
 
     /**
-     * Números junto a los ítems del menú (solicitudes pendientes del administrativo).
-     * Los envíos de retos por validar se cuentan solo en la pestaña "Validar envíos".
+     * Números junto a los ítems del menú: solicitudes pendientes del administrativo y envíos de
+     * retos por validar del docente (solo en la opción «Validar envíos» de Retos).
      * Se guardan 60 s en la sesión para no consultar la API en cada página.
      *
      * @return array<string, int>
@@ -52,15 +52,20 @@ abstract class Controlador
     protected function contadoresMenu(bool $refrescar = false): array
     {
         $rol = Sesion::rol();
-        if ($rol !== 'ADMINISTRATIVO') {
+        if ($rol !== 'ADMINISTRATIVO' && $rol !== 'DOCENTE') {
             return [];
         }
         $cache = Sesion::leer('contadores');
         if (!$refrescar && is_array($cache) && ($cache['hasta'] ?? 0) > time()) {
             return $cache['valores'];
         }
-        $r = $this->api->get('/usuarios', ['estado' => 'PENDIENTE', 'porPagina' => 1]);
-        $valores = ['solicitudes' => $r->ok ? (int) ($r->datos['total'] ?? 0) : 0];
+        if ($rol === 'DOCENTE') {
+            $r = $this->api->get('/retos');
+            $valores = ['validar' => $r->ok ? (int) ($r->datos['porValidar'] ?? 0) : 0];
+        } else {
+            $r = $this->api->get('/usuarios', ['estado' => 'PENDIENTE', 'porPagina' => 1]);
+            $valores = ['solicitudes' => $r->ok ? (int) ($r->datos['total'] ?? 0) : 0];
+        }
         Sesion::guardar('contadores', ['hasta' => time() + 60, 'valores' => $valores]);
         return $valores;
     }
