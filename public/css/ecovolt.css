@@ -474,7 +474,8 @@ html.ev-menu-compacto .ev-topnav-enlace { padding: 0 .6rem; font-size: .8125rem;
 .ev-dato dd { margin: 0; font-weight: 600; text-align: right; word-break: break-word; }
 
 @media (max-width: 991.98px) {
-  .ev-acceso-layout { grid-template-columns: 1fr; }
+  /* La franja verde a su altura; el formulario se queda con el resto de la pantalla */
+  .ev-acceso-layout { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   .ev-branding { padding: 1.25rem 1rem; }
   .ev-branding-titulo, .ev-branding-texto, .ev-branding-lista, .ev-branding-pie, .ev-branding::after { display: none; }
   .ev-acceso-panel { justify-content: flex-start; padding: 2rem 1rem; }
