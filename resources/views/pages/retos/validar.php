@@ -22,6 +22,7 @@ $ocultos = static function () use ($filtros, $paginacion): string {
 $tipos = ['escuela' => ['Escuela', 'fa-school'], 'hogar' => ['Casa', 'fa-house']];
 $plural = static fn (int $n, string $uno, string $varios): string => $n . ' ' . ($n === 1 ? $uno : $varios);
 ?>
+<div class="ev-envios-columna"><!-- título, pestañas y lista en una columna centrada -->
 <?= parcial('encabezado_pagina', [
     'titulo'    => 'Retos',
     'subtitulo' => 'Revisa lo que enviaron tus alumnos. Al validar se dan los puntos; si rechazas, di qué corregir y podrán enviarlo otra vez.',
@@ -158,6 +159,7 @@ $plural = static fn (int $n, string $uno, string $varios): string => $n . ' ' . 
       </div>
     <?php endif; ?>
   </div>
+</div>
 </div>
 
 <!-- Rechazar con motivo -->
