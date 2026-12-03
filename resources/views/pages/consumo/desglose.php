@@ -59,13 +59,14 @@ $estadosVida = [
   <div id="resultados-activos" data-ev-resultados aria-live="polite">
     <div class="table-responsive">
       <table class="table table-hover ev-table">
-        <thead><tr><th scope="col">Activo</th><th scope="col">Área</th><th scope="col" class="text-end">kWh / bimestre</th><th scope="col" class="ev-col-barra">% del total</th><th scope="col">Vida útil</th></tr></thead>
+        <thead><tr><th scope="col">Activo</th><th scope="col">Área</th><th scope="col" class="text-center">Cantidad</th><th scope="col" class="text-center">kWh / bimestre</th><th scope="col" class="ev-col-barra">% del total</th><th scope="col">Vida útil</th></tr></thead>
         <tbody>
         <?php foreach ($activos as $a): $ev = $estadosVida[$a['vidaUtil']['estado']]; ?>
           <tr>
             <td><span class="ev-persona-nombre d-block"><?= e($a['nombre']) ?></span><span class="ev-persona-sub"><?= e($a['tipo']['nombre']) ?></span></td>
             <td><?= e($a['area']['nombre']) ?></td>
-            <td class="text-end fw-semibold"><?= numero($a['kwh'], 1) ?></td>
+            <td class="text-center"><?= (int) $a['cantidad'] ?></td>
+            <td class="text-center fw-semibold"><?= numero($a['kwh'], 1) ?></td>
             <td class="ev-col-barra"><div class="ev-barra-porcentaje"><span style="width: <?= min(100, (float) $a['porcentajeTotal']) ?>%"></span></div><span class="ev-persona-sub"><?= numero($a['porcentajeTotal'], 1) ?> %</span></td>
             <td><?= parcial('insignia', ['texto' => $ev['texto'], 'tono' => $ev['tono']]) ?></td>
           </tr>

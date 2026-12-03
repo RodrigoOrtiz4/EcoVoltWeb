@@ -79,7 +79,6 @@ html[data-ev-tema="oscuro"] .ev-maqueta { box-shadow: 0 30px 70px rgba(0, 0, 0, 
 .ev-maqueta-posiciones .l1 { background: var(--ev-grad-marca); }
 .ev-maqueta-posiciones .l2 { background: var(--ev-bright-green); }
 .ev-maqueta-posiciones .l3 { background: var(--ev-primary-teal); }
-.ev-maqueta-ejemplo { position: absolute; right: .75rem; bottom: .6rem; font-size: .65rem; font-weight: 600; color: var(--ev-text-light); }
 @keyframes ev-crecer { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
 /* ------------------------------------------------------------ Secciones */

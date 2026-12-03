@@ -95,7 +95,6 @@ $preguntas = [
               </div>
             </div>
           </div>
-          <span class="ev-maqueta-ejemplo">Datos de ejemplo</span>
         </div>
       </div>
     </div>
@@ -195,7 +194,6 @@ $preguntas = [
               <span><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Apaga la luz al salir · <b>+10</b></span>
             </div>
           </div>
-          <span class="ev-maqueta-ejemplo">Datos de ejemplo</span>
         </div>
       </div>
     </div>

@@ -796,11 +796,20 @@ html[data-ev-contraste="alto"] .ev-pestanas a.activa { outline: 2px solid var(--
 }
 a.ev-chip { text-decoration: none; }
 
-/* Lecturas semanales: tabla de comparación de periodos (al final de la página) */
-.ev-comparar-resultado { border-top: 1px solid var(--ev-border); padding-top: 1rem; }
-.ev-tabla-comparar { min-width: 40rem; }
-.ev-tabla-comparar th[scope="row"] { font-weight: 600; }
-.ev-tabla-comparar td, .ev-tabla-comparar thead th { white-space: nowrap; }
+/* Lecturas semanales: periodo y comparación en un renglón; diferencia bajo cada tarjeta */
+.ev-filtro-lecturas { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .75rem 1rem; }
+.ev-filtro-lecturas > .ev-field { flex: 1 1 15rem; max-width: 22rem; margin: 0; }
+.ev-filtro-fechas { display: flex; flex-wrap: wrap; gap: .75rem; }
+.ev-filtro-fechas[hidden] { display: none; }
+.ev-filtro-fechas .ev-field { width: 10.5rem; margin: 0; }
+.ev-filtro-lecturas > .btn { margin-top: 1.55rem; }
+@media (max-width: 575.98px) {
+  .ev-filtro-lecturas > .ev-field { max-width: none; }
+  .ev-filtro-fechas, .ev-filtro-lecturas > .btn { width: 100%; }
+  .ev-filtro-fechas .ev-field { width: calc(50% - .375rem); }
+  .ev-filtro-lecturas > .btn { margin-top: 0; }
+}
+.ev-statcard-cambio { font-size: .78125rem; margin-top: .3rem; }
 .ev-punto { display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; margin-right: .4rem; vertical-align: .05rem; }
 .ev-punto-p1 { background: #16A34A; }
 .ev-punto-p2 { background: #7C3AED; }
