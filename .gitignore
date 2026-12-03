@@ -1,0 +1,5 @@
+# Configuración de cada equipo (secretos): usar .env.example como plantilla
+.env
+
+# El APK se copia a mano en el servidor
+public/descargas/*.apk

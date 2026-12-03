@@ -1,0 +1,10 @@
+# Descarga de la app móvil (la portada muestra el botón solo si existe ecovolt.apk aquí).
+# El APK se descarga como archivo y no se guarda en caché: así siempre baja la versión más nueva.
+AddType application/vnd.android.package-archive .apk
+<IfModule mod_headers.c>
+  <FilesMatch "\.apk$">
+    Header set Content-Disposition "attachment; filename=EcoVolt.apk"
+    Header set Cache-Control "no-cache"
+    Header set X-Content-Type-Options "nosniff"
+  </FilesMatch>
+</IfModule>
