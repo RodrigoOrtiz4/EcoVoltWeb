@@ -31,7 +31,7 @@ $plural = static fn (int $n, string $uno, string $varios): string => $n . ' ' . 
 
 <?= parcial('alerta_formulario', ['alerta' => !empty($modal) ? null : $alerta, 'flash' => $flash]) ?>
 
-<div class="ev-card ev-card-sin-relleno" data-aos="fade-up">
+<div class="ev-card ev-card-sin-relleno ev-envios-tarjeta" data-aos="fade-up">
   <form class="ev-tabla-cabecera" method="get" action="<?= e(url('/retos/validar')) ?>" data-ev-filtro-vivo="#resultados-envios" role="search">
     <div class="ev-segmentado ev-segmentado-largo" role="radiogroup" aria-label="Estado">
       <?php foreach ($estados as $valor => $texto): ?>
@@ -102,7 +102,7 @@ $plural = static fn (int $n, string $uno, string $varios): string => $n . ' ' . 
               <button type="button" class="ev-envio-foto" data-ev-ver-foto="<?= e($foto) ?>" data-ev-pie="<?= e($en['alumno']['nombre'] . ' · ' . $en['reto']['titulo']) ?>"
                       aria-label="Ver la foto de <?= e($en['alumno']['nombre']) ?>">
                 <img src="<?= e($foto) ?>" alt="" loading="lazy" width="72" height="72"></button>
-            <?php else: ?>
+            <?php elseif ($en['estado'] !== 'validado'): // al validarse la foto se borra: sin cuadro vacío ?>
               <span class="ev-envio-foto ev-envio-sin-foto" title="Sin foto"><i class="fa-regular fa-image" aria-hidden="true"></i><span class="visually-hidden">Sin foto</span></span>
             <?php endif; ?>
             <div class="ev-envio-cuerpo">
