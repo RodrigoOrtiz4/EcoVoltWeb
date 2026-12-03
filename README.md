@@ -2,6 +2,8 @@
 
 Abre: <http://localhost:8080/EcoVolt/web/>
 
+Para publicarla en Railway, sigue `RAILWAY.md` del repositorio de la API (EcoVoltApi). El `Dockerfile` sirve para cualquier hosting con Docker; sin `.env`, la configuración se lee de las variables de entorno.
+
 ## Cómo está hecha
 
 - **PHP + Bootstrap 5.3.8**, sin framework, con las carpetas ordenadas como en Laravel (30/11/2026). Patrón MVC: `app/Http/Controllers` llama a la API con `app/Services/ApiClient` y elige la vista; `resources/views` solo presenta.

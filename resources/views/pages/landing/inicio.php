@@ -258,8 +258,8 @@ $preguntas = [
               <i class="fa-brands fa-android" aria-hidden="true"></i> Descargar para Android</a>
           </div>
           <p class="ev-landing-descarga-datos">
-            <?= $appMovil['version'] !== '' ? 'Versión ' . e($appMovil['version']) . ' · ' : '' ?><?= e($appMovil['tamano']) ?> · Android 8.0 o superior<br>
-            Actualizada el <?= e($appMovil['fecha']) ?>
+            <?= $appMovil['version'] !== '' ? 'Versión ' . e($appMovil['version']) . ' · ' : '' ?><?= $appMovil['tamano'] !== '' ? e($appMovil['tamano']) . ' · ' : '' ?>Android 8.0 o superior
+            <?php if ($appMovil['fecha'] !== ''): ?><br>Actualizada el <?= e($appMovil['fecha']) ?><?php endif; ?>
           </p>
         <?php else: ?>
           <p class="ev-landing-descarga-pronto"><span class="ev-landing-insignia"><i class="fa-regular fa-clock" aria-hidden="true"></i> Próximamente</span>

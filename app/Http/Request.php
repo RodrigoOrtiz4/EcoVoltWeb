@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http;
 
+use App\Support\Config;
+
 /**
  * Solicitud del navegador. Calcula la carpeta base donde vive la web
  * (p. ej. "/EcoVolt/web") para que funcione en cualquier ruta de Apache.
@@ -38,8 +40,23 @@ final class Request
             $ruta,
             $_GET,
             $_POST,
-            (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0')
+            self::ipNavegador()
         );
+    }
+
+    /**
+     * IP del navegador. Detrás del proxy de un hosting (Railway) REMOTE_ADDR es la del proxy:
+     * con ENCABEZADO_IP=X-Real-IP se toma de ese encabezado, que el proxy escribe.
+     */
+    private static function ipNavegador(): string
+    {
+        $remota = (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');
+        $encabezado = Config::texto('ENCABEZADO_IP', '');
+        if ($encabezado === '') {
+            return $remota;
+        }
+        $valor = trim((string) ($_SERVER['HTTP_' . strtoupper(str_replace('-', '_', $encabezado))] ?? ''));
+        return filter_var($valor, FILTER_VALIDATE_IP) !== false ? $valor : $remota;
     }
 
     /** Carpeta base sin codificar, p. ej. "/EcoVolt/web" (SCRIPT_NAME = base/public/index.php). */
@@ -48,6 +65,7 @@ final class Request
         if (self::$base === null) {
             $script = str_replace('\\', '/', (string) ($_SERVER['SCRIPT_NAME'] ?? '/index.php'));
             $base = dirname($script, 2);
+            $base = str_replace('\\', '/', $base); // en Windows dirname('/index.php', 2) da "\"
             self::$base = ($base === '/' || $base === '.') ? '' : rtrim($base, '/');
         }
         return self::$base;

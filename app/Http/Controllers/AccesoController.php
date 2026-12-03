@@ -27,11 +27,17 @@ final class AccesoController extends Controlador
     /**
      * La app móvil para descargar desde la portada: el APK que esté en public/descargas/ecovolt.apk,
      * con su versión (APP_MOVIL_VERSION en .env), tamaño y fecha. Null si todavía no se publica.
+     * En hostings donde no se puede copiar el archivo (Railway), APP_MOVIL_URL apunta al APK
+     * publicado en otro lado (por ejemplo, un Release de GitHub); entonces no se muestran tamaño ni fecha.
      *
      * @return array{url: string, version: string, tamano: string, fecha: string}|null
      */
     private static function appMovil(): ?array
     {
+        $externa = Config::texto('APP_MOVIL_URL', '');
+        if (str_starts_with($externa, 'https://')) {
+            return ['url' => $externa, 'version' => Config::texto('APP_MOVIL_VERSION', ''), 'tamano' => '', 'fecha' => ''];
+        }
         $archivo = WEB_RAIZ . '/public/descargas/ecovolt.apk';
         if (!is_file($archivo)) {
             return null;
