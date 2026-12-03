@@ -2,7 +2,7 @@
 # La configuración va en variables de entorno (las mismas claves de .env.example); no se copia .env.
 FROM php:8.3-apache
 
-RUN a2enmod rewrite expires \
+RUN a2enmod rewrite expires headers \
  && mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
  && printf 'expose_php = Off\npost_max_size = 8M\nupload_max_filesize = 8M\n' > "$PHP_INI_DIR/conf.d/ecovolt.ini" \
  && sed -ri 's!DocumentRoot /var/www/html$!DocumentRoot /var/www/html/public!' /etc/apache2/sites-available/000-default.conf

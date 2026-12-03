@@ -27,8 +27,8 @@ final class AccesoController extends Controlador
     /**
      * La app móvil para descargar desde la portada: el APK que esté en public/descargas/ecovolt.apk,
      * con su versión (APP_MOVIL_VERSION en .env), tamaño y fecha. Null si todavía no se publica.
-     * En hostings donde no se puede copiar el archivo (Railway), APP_MOVIL_URL apunta al APK
-     * publicado en otro lado (por ejemplo, un Release de GitHub); entonces no se muestran tamaño ni fecha.
+     * En Railway el APK llega con el repositorio. Si en cambio está publicado en otro lado (por ejemplo,
+     * un Release de GitHub), APP_MOVIL_URL apunta a él y entonces no se muestran tamaño ni fecha.
      *
      * @return array{url: string, version: string, tamano: string, fecha: string}|null
      */
