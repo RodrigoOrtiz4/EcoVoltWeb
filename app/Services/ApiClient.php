@@ -68,7 +68,7 @@ final class ApiClient
      */
     public function archivo(string $ruta): ?array
     {
-        $encabezados = ['X-Forwarded-For: ' . $this->ipCliente];
+        $encabezados = $this->encabezadosProxy();
         $token = Sesion::token();
         if ($token !== null) {
             $encabezados[] = 'Authorization: Bearer ' . $token;
@@ -90,10 +90,26 @@ final class ApiClient
         return ['contenido' => $contenido, 'tipo' => $tipo];
     }
 
+    /**
+     * IP real del navegador. Si la web está en otro servidor que la API, la clave CLAVE_PROXY
+     * (la misma que en api/.env) hace que la API le crea; en el mismo servidor basta 127.0.0.1.
+     *
+     * @return list<string>
+     */
+    private function encabezadosProxy(): array
+    {
+        $encabezados = ['X-Forwarded-For: ' . $this->ipCliente];
+        $clave = Config::texto('CLAVE_PROXY', '');
+        if ($clave !== '') {
+            $encabezados[] = 'X-Clave-Proxy: ' . $clave;
+        }
+        return $encabezados;
+    }
+
     /** @throws SesionExpirada si la API rechaza el token de una sesión abierta */
     private function llamar(string $metodo, string $ruta, ?array $cuerpo = null): ApiRespuesta
     {
-        $encabezados = ['Accept: application/json', 'X-Forwarded-For: ' . $this->ipCliente];
+        $encabezados = ['Accept: application/json', ...$this->encabezadosProxy()];
         $token = Sesion::token();
         if ($token !== null) {
             $encabezados[] = 'Authorization: Bearer ' . $token;
