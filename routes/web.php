@@ -19,6 +19,7 @@ use App\Http\Controllers\MedidorController;
 use App\Http\Controllers\PerfilController;
 use App\Http\Controllers\RecuperacionController;
 use App\Http\Controllers\ReportesController;
+use App\Http\Controllers\RespaldosController;
 use App\Http\Controllers\RetosController;
 use App\Http\Controllers\UsuariosController;
 use App\Support\Menu;
@@ -140,4 +141,6 @@ return static function (Router $r): void {
     $r->post('/usuarios/{id}/estado', [UsuariosController::class, 'cambiarEstado'], $admin);
     $r->post('/usuarios/{id}/aceptar', [UsuariosController::class, 'aceptar'], Menu::roles('solicitudes'));
     $r->post('/usuarios/{id}/rechazar', [UsuariosController::class, 'rechazar'], Menu::roles('solicitudes'));
+    $r->get('/respaldos', [RespaldosController::class, 'index'], Menu::roles('respaldos'));
+    $r->post('/respaldos/restaurar', [RespaldosController::class, 'restaurar'], Menu::roles('respaldos'));
 };

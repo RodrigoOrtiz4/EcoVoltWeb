@@ -60,6 +60,7 @@ final class Menu
                 ['clave' => 'usuarios', 'texto' => 'Usuarios', 'descripcion' => 'Cuentas de tu institución', 'icono' => 'fa-users', 'ruta' => '/usuarios', 'roles' => [self::A]],
                 ['clave' => 'solicitudes', 'texto' => 'Solicitudes', 'descripcion' => 'Cuentas por aceptar o rechazar', 'icono' => 'fa-user-clock', 'ruta' => '/usuarios/solicitudes', 'roles' => [self::A]],
                 ['clave' => 'umbrales', 'texto' => 'Umbrales de alerta', 'descripcion' => 'Cuándo se avisa de un consumo alto', 'icono' => 'fa-sliders', 'ruta' => '/umbrales', 'roles' => [self::A]],
+                ['clave' => 'respaldos', 'texto' => 'Respaldos', 'descripcion' => 'Copias de cada noche y restauración', 'icono' => 'fa-clock-rotate-left', 'ruta' => '/respaldos', 'roles' => [self::A]],
             ]],
         ];
     }

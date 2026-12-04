@@ -22,6 +22,9 @@ final class ApiClient
      */
     private const RUTAS_CON_CORREO = '#^/(cuentas/(google/)?solicitudes|usuarios/\d+/(aceptar|rechazar)|auth/codigo-recuperacion|auth/google(/vincular)?)$#';
 
+    /** Restaurar un respaldo copia y reemplaza todos los datos de la institución: puede tardar minutos. */
+    private const RUTAS_LARGAS = '#^/respaldos/[a-z0-9_-]+/restaurar$#';
+
     private readonly string $base;
     private readonly int $tiempoEspera;
 
@@ -120,7 +123,11 @@ final class ApiClient
             CURLOPT_CUSTOMREQUEST  => $metodo,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_CONNECTTIMEOUT => 3,
-            CURLOPT_TIMEOUT        => preg_match(self::RUTAS_CON_CORREO, $ruta) ? max($this->tiempoEspera, 30) : $this->tiempoEspera,
+            CURLOPT_TIMEOUT        => match (true) {
+                preg_match(self::RUTAS_LARGAS, $ruta) === 1     => max($this->tiempoEspera, 320),
+                preg_match(self::RUTAS_CON_CORREO, $ruta) === 1 => max($this->tiempoEspera, 30),
+                default                                         => $this->tiempoEspera,
+            },
         ];
         if ($cuerpo !== null) {
             $encabezados[] = 'Content-Type: application/json';

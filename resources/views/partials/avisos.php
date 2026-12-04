@@ -15,6 +15,8 @@ $iconos = [
     'curso_publicado'  => ['fa-graduation-cap', 'success'],
     'lectura_registrada' => ['fa-gauge-high', 'success'],
     'retos_por_validar' => ['fa-medal', 'amber'],
+    'respaldo_error'   => ['fa-triangle-exclamation', 'danger'],
+    'respaldo_restaurado' => ['fa-clock-rotate-left', 'info'],
 ];
 ?>
 <div class="dropdown">

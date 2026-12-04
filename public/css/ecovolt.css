@@ -857,6 +857,16 @@ a.ev-reto-cuenta:focus-visible { outline: 0; box-shadow: var(--ev-foco); }
 /* Validar envíos: título, pestañas y lista en una columna centrada que no ocupa todo el ancho
    (cada envío es corto); los filtros juntos a la derecha */
 .ev-envios-columna { max-width: 56rem; margin-inline: auto; }
+/* Respaldos (Administrativo) */
+.ev-respaldo-principal { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.ev-respaldo-etiqueta { margin: 0; font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ev-text-gray); }
+.ev-respaldo-fecha { margin: .1rem 0 .2rem; font-size: 1.25rem; font-weight: 700; color: var(--ev-text-dark); }
+.ev-respaldos { list-style: none; margin: 0; padding: 0; }
+.ev-respaldo { display: flex; align-items: center; gap: .75rem; padding: .7rem 0; border-top: 1px solid var(--ev-border); }
+.ev-respaldo:first-child { border-top: 0; padding-top: 0; }
+.ev-respaldo:last-child { padding-bottom: 0; }
+.ev-respaldo-nombre { margin: 0 0 .15rem; font-weight: 600; color: var(--ev-text-dark); }
+.ev-respaldo .ev-badge { margin-right: .35rem; }
 .ev-envios-tarjeta .ev-tabla-cabecera { justify-content: flex-start; }
 .ev-envios-tarjeta .ev-tabla-cabecera .ev-segmentado { margin-right: auto; }
 .ev-envio { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--ev-border); transition: background-color .15s ease; }

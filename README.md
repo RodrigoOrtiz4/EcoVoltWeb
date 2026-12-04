@@ -76,10 +76,17 @@ Para publicarla en Railway, sigue `RAILWAY.md` del repositorio de la API (EcoVol
 
 ## Retos (Docente)
 
-- **Dónde:** Retos (`/retos`), con dos pestañas: **Mis retos** y **Validar envíos** (con el número de envíos pendientes).
+- **Dónde:** el menú desplegable **Retos**, con **Mis retos** (`/retos`) y **Validar envíos** (con el número de envíos pendientes).
 - **Mis retos:** cada reto nuevo empieza en blanco. En borrador se edita todo; publicado, solo cambian sus grupos y su fecha límite (opcional). Puntos según el tipo: escuela 10, hogar 15.
 - **Validar envíos** (`/retos/validar`): filtros por estado, grupo y reto sin recargar; foto en grande; rechazar pide un motivo. "Validar seleccionados" y "Validar todos" piden confirmación con el número de retos y de puntos. "Por validar" muestra todos los envíos; validados y rechazados van de 10 en 10.
 - La campana avisa al docente cuando un grupo tiene envíos por validar.
+
+## Respaldos (Administrativo)
+
+- **Dónde:** Administración → Respaldos (`/respaldos`). Los respaldos se generan solos cada noche (ver `api/README.md`); aquí no se generan ni se suben.
+- Muestra el último respaldo con su botón **Restaurar**, los demás (incluidas las copias «Antes de restaurar», para deshacer) y el historial: respaldos generados, restauraciones y errores. Si el respaldo de anoche falló, lo avisa arriba.
+- **Restaurar** abre un modal con la fecha del respaldo y la advertencia de que lo registrado después se elimina para siempre; se confirma escribiendo el nombre de la institución. Al terminar se cierra la sesión (la API cierra todas las de la institución) y el inicio de sesión muestra el resultado.
+- Esa llamada espera hasta 320 segundos: restaurar una escuela grande puede tardar.
 
 ## Roles que usan la web
 
